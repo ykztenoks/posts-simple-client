@@ -2,16 +2,11 @@ import axios from "axios"
 
 const server_url = import.meta.env.VITE_SERVER_URL
 
-interface User {
-  id: string
-  name: string
-  email: string
-  age?: number
-}
-
 console.log(server_url)
 
-async function getUsers(setUsers: React.Dispatch<React.SetStateAction<User>>) {
+async function getUsers(
+  setUsers: React.Dispatch<React.SetStateAction<User[] | null>>,
+) {
   try {
     const response = await axios.get(`${server_url}/users`)
 
@@ -24,7 +19,7 @@ async function getUsers(setUsers: React.Dispatch<React.SetStateAction<User>>) {
 async function createUser(user: User, e: React.SubmitEvent) {
   e.preventDefault()
   try {
-    const response = await axios.post(`${server_url}/users`, {
+    await axios.post(`${server_url}/users`, {
       ...user,
       age: Number(user.age),
     })

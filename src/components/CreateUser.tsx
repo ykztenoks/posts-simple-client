@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-export default function CreateUser({ createUser }) {
+export default function CreateUser({ createUser }: CreateUserProps) {
   const [newUser, setNewUser] = useState({
     name: "",
     age: 0,

@@ -3,7 +3,7 @@ import { getUsers, createUser } from "../lib/users"
 import CreateUser from "../components/CreateUser"
 
 export default function Users() {
-  const [users, setUsers] = useState(null)
+  const [users, setUsers] = useState<User[] | null>(null)
   const [toggleForm, setToggleForm] = useState(false)
 
   useEffect(() => {

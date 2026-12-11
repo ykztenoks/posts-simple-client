@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+a {
+  @apply hover:scale-125 transition-all ease-in-out;
+}
+
+.app {
+  @apply flex justify-center items-center flex-col min-h-screen;
+}
+
+input {
+  @apply border-1 border-blue-100 rounded-md;
+}
